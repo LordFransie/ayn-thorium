@@ -1,0 +1,8 @@
+{
+  "487343354": { "iconOwner": "libretro" },
+  "com.github.stenzek.duckstation": { "iconOwner": "stenzek" },
+  "org.ppsspp.ppsspp": { "iconOwner": "hrydgard" },
+  "org.dolphinemu.dolphinemu": { "iconOwner": "dolphin-emu", "page": "https://dolphin-emu.org/download/" },
+  "dev.eden.eden_emulator": { "iconOwner": "eden-emulator", "page": "https://eden-emu.dev" },
+  "com.pokedaisy.app": { "icon": "https://pokedaisy.com/favicon-192.png" }
+}

@@ -1,0 +1,61 @@
+name: Update README
+
+# Looks up every app's current version and commits README.md if anything changed.
+# Fails if an app can't be resolved, so the badge and GitHub's email tell you about it.
+on:
+  push:
+    branches: [master]
+    paths:
+      - "ayn-thorium.json"
+      - "README.md"
+      - "pages/**"
+      - "scripts/**"
+      - ".github/workflows/readme.yml"
+  schedule:
+    - cron: "17 11 * * *" # daily, 11:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: readme
+  cancel-in-progress: false
+
+jobs:
+  readme:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: master
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+
+      - name: Build README
+        id: build
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/build_readme.py
+
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- README.md; then
+            echo "README.md is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update README" -- README.md
+          git pull --rebase origin master
+          git push origin HEAD:master
+
+      - name: Fail if any app failed
+        if: steps.build.outcome == 'failure'
+        run: |
+          echo "See the Build README step for the apps that failed."
+          exit 1
