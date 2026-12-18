@@ -19,6 +19,8 @@ If you already use Obtainium, export your own list first as a backup. This file 
 - **DuckStation** is the official Android beta. If you already have DuckStation, back up your data first; settings don't carry over from the older version.
 - **microG Services** is for apps patched with Morphe. It can't be installed alongside ReVanced's microG, because they share a package name.
 - **AynRamScript** is track-only: Obtainium tells you about updates, but you download the script and start it yourself from the Thor's **Run script as Root** setting. You don't need to root the device.
+- **LibrePods** needs root and Xposed on most devices. Its developers suggest [CAPod](https://github.com/d4rken-org/capod) if you aren't rooted.
+- **Steam Controller** supports the 2026 controller only, and needs [Shizuku](https://shizuku.rikka.app/) running. Shizuku has to be restarted after every reboot.
 - **Argosy** and **Cocoon FE** include prerelease builds.
 
 ## Apps
